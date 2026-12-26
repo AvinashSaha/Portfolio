@@ -11,13 +11,13 @@
 /* VOICE a developer's own workspace: confident, technical, tidy
    IDEA a code editor and terminal session: the page types itself out like a shell
    PICTURE a terminal window running neofetch with his photo, then ls projects
-   COLOUR editor black #0d1117, panels #161b22, green #7ee787 prompt, blue #79c0ff links, purple and orange for syntax
+   COLOUR very light paper #fbfbf8, white panels, forest green prompt, blue links; turns soft green after watering
    TYPE JetBrains Mono for headings and code, Inter for reading text
    LAYOUT laptop: intro left, terminal right; phone: intro, terminal, then sections stacked */
-:root{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--line:#30363d;--ink:#e6edf3;--soft:#9da7b3;--green:#7ee787;--blue:#79c0ff;--purple:#d2a8ff;--orange:#ffa657;--red:#ff7b72;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root{color-scheme:light;--bg:#fbfbf8;--panel:#ffffff;--panel2:#f3f4f0;--line:#e4e6df;--ink:#1d2420;--soft:#5d6862;--green:#2f8a4e;--blue:#2b6cb0;--purple:#7b4fb5;--orange:#b25f17;--red:#c0392b;--wash:#f6f7f3;--btnink:#ffffff;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;transition:background-color .9s,color .9s;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em}
@@ -27,7 +27,7 @@ p{margin:0 0 14px}
 .mono{font-family:var(--mono)}
 .g{color:var(--green)}.b{color:var(--blue)}.p{color:var(--purple)}.o{color:var(--orange)}.r{color:var(--red)}.s{color:var(--soft)}
 
-nav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);transition:background-color .9s;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(5vw,16px);flex-wrap:wrap}
 .home{font-family:var(--mono);font-weight:700;color:var(--ink);text-decoration:none;padding:14px 0}
 .home span{color:var(--green)}
@@ -51,12 +51,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font-family:var(--mono);font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s}
 .btn:hover{border-color:var(--green);transform:translateY(-2px)}
-.btn.main{background:var(--green);border-color:var(--green);color:#0d1117}
+.btn.main{background:var(--green);border-color:var(--green);color:var(--btnink)}
 .soc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-family:var(--mono);font-size:14px}
 .soc a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .soc a:hover{text-decoration:underline}
 
-.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(40,60,45,.35)}
 .tbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--soft)}
 .tbar i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .tbar span{margin-left:auto;margin-right:auto}
@@ -76,7 +76,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .sh{font-family:var(--mono);font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-bottom:8px}
 .sh::before{content:"$ ";color:var(--green)}
 .sub{color:var(--soft);margin-bottom:30px;max-width:62ch}
-.alt{background:#0a0e13;border-block:1px solid var(--line)}
+.alt{background:var(--wash);transition:background-color .9s;border-block:1px solid var(--line)}
 
 .about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .about p{font-size:17px}
@@ -89,10 +89,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .chead{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--soft)}
 .chead b{color:var(--ink);font-weight:500}
 .badge{margin-left:auto;font-size:12px;padding:2px 10px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
-.badge.live{color:var(--green);border-color:rgba(126,231,135,.4)}
+.badge.live{color:var(--green);border-color:rgba(47,138,78,.35)}
 .badge.live::before{content:"● ";animation:pulse 1.6s infinite}
-.badge.dev{color:var(--orange);border-color:rgba(255,166,87,.4)}
-.badge.msc{color:var(--purple);border-color:rgba(210,168,255,.4)}
+.badge.dev{color:var(--orange);border-color:rgba(178,95,23,.35)}
+.badge.msc{color:var(--purple);border-color:rgba(123,79,181,.35)}
 .cbody{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .cbody h3{font-family:var(--mono);font-size:21px}
 .cbody p{color:var(--soft);font-size:15.5px;margin:0}
@@ -100,7 +100,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .cbody li{padding-left:20px;position:relative;margin-bottom:5px}
 .cbody li::before{content:"›";position:absolute;left:4px;color:var(--green);font-family:var(--mono)}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
-.tags span{font-family:var(--mono);font-size:12.5px;padding:3px 10px;border-radius:4px;background:#0d1117;border:1px solid var(--line);color:var(--blue)}
+.tags span{font-family:var(--mono);font-size:12.5px;padding:3px 10px;border-radius:4px;background:var(--wash);border:1px solid var(--line);color:var(--blue)}
 .gh{font-family:var(--mono);font-size:14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;width:fit-content}
 .gh:hover{text-decoration:underline}
 .gh svg{width:17px;height:17px;fill:currentColor}
@@ -129,12 +129,61 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.hgrid,.about,.feat,.projects,.edu{grid-template-columns:minmax(0,1fr)}.tbody{min-height:0}}
 @media(max-width:520px){.neo{grid-template-columns:96px minmax(0,1fr);gap:12px}.neo img{width:96px;height:96px}.tbody{font-size:13px;padding:14px}.tabs a{padding:12px 8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.nature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.potbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;height:380px;position:relative;overflow:hidden}
+.potbox svg{position:absolute;inset:0;width:100%;height:100%}
+.can{transform-origin:330px 120px;transition:transform .7s ease}
+.potbox.pour .can{transform:translate(-30px,20px) rotate(-28deg)}
+.drop{opacity:0}
+.potbox.pour .drop{animation:drip .7s linear infinite}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(120px)}}
+.sap{transform-origin:200px 268px;transform:scale(.45);transition:transform 1.4s cubic-bezier(.2,.9,.3,1.2)}
+.potbox.grown .sap{transform:scale(1)}
+.bloom{opacity:0;transform-origin:200px 150px;transform:scale(0);transition:all .6s .9s}
+.potbox.grown .bloom{opacity:1;transform:scale(1)}
+.wbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:8px;border:0;background:var(--green);color:var(--btnink);font:500 16px var(--mono);cursor:pointer;transition:transform .2s}
+.wbtn:hover{transform:translateY(-2px)}
+.forest{position:fixed;inset:0;z-index:100;clip-path:circle(0% at var(--cx,50%) var(--cy,60%));transition:clip-path 1.6s cubic-bezier(.6,0,.2,1);background:#bfe3f2;visibility:hidden}
+.forest.open{clip-path:circle(150% at var(--cx,50%) var(--cy,60%));visibility:visible}
+.forest>svg{position:absolute;inset:0;width:100%;height:100%}
+.tree{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.forest.grow .tree{animation:rise 1.4s cubic-bezier(.2,.9,.3,1.15) forwards}
+@keyframes rise{to{transform:scaleY(1)}}
+.flower{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.forest.grow .flower{animation:pop .5s forwards}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.rays{transform-origin:1250px 190px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bird{opacity:0}
+.forest.birds .bird{opacity:1;animation:flyby linear infinite}
+@keyframes flyby{from{transform:translate(-200px,0)}to{transform:translate(1900px,-120px)}}
+.cloud{animation:drift 70s linear infinite}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+.leaf{opacity:0}
+.forest.birds .leaf{animation:fall linear infinite}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}100%{opacity:0;transform:translate(-120px,700px) rotate(540deg)}}
+.note{position:absolute;left:50%;top:clamp(70px,14vh,140px);transform:translate(-50%,20px);width:min(560px,calc(100% - 32px));background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-radius:16px;padding:26px 28px;color:#173a2a;text-align:center;opacity:0;transition:all .9s;box-shadow:0 20px 50px -20px rgba(20,60,40,.45)}
+.forest.note-on .note{opacity:1;transform:translate(-50%,0)}
+.note h3{font:700 clamp(24px,3vw,32px)/1.15 var(--mono);color:#1f5c3a;margin-bottom:12px}
+.note p{font-size:16.5px;line-height:1.6;margin:0 0 12px;color:#24493a}
+.note .sig{font-family:var(--mono);color:#2f7a4c;font-size:15px}
+.note button{margin-top:10px;min-height:46px;padding:0 22px;border-radius:8px;border:0;background:#1f5c3a;color:#fff;font:500 15px var(--mono);cursor:pointer}
+.note button:focus-visible,.fclose:focus-visible{outline:2px solid #1f5c3a;outline-offset:3px}
+.fclose{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.8);color:#1f5c3a;font-size:22px;cursor:pointer;z-index:2}
+@media(max-width:860px){.nature{grid-template-columns:minmax(0,1fr)}.potbox{height:320px}}
+@media(prefers-reduced-motion:reduce){.forest{transition:none}.forest .tree,.forest .flower{transform:none;opacity:1}.forest .bird,.forest .leaf{display:none}}
+
+:root.greened{--bg:#e9f4e3;--panel:#f9fdf6;--panel2:#dcedd4;--line:#c4dfb9;--wash:#dfeed7;--soft:#4f6655}
+.card,.stat,.term,.code,.edu div,.potbox,.status,.btn{transition:background-color .9s,border-color .9s}
+.leafrow{display:none;font-family:var(--mono);color:var(--green);font-size:14px;margin-top:10px}
+:root.greened .leafrow{display:block}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="home" href="#top"><span>~/</span>avinash-saha</a>
-<div class="tabs"><a href="#about">about.md</a><a href="#projects">projects/</a><a href="#skills">skills.json</a><a href="#experience">git log</a><a href="#contact">contact.sh</a><a class="cv" href="Avinash_Saha_CV.pdf" target="_blank" rel="noopener">CV.pdf</a></div>
+<div class="tabs"><a href="#about">about.md</a><a href="#projects">projects/</a><a href="#skills">skills.json</a><a href="#experience">git log</a><a href="#nature">nature.sh</a><a href="#contact">contact.sh</a><a class="cv" href="Avinash_Saha_CV.pdf" target="_blank" rel="noopener">CV.pdf</a></div>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
@@ -190,13 +239,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 </div></header>
 
+
+<section class="band" id="nature"><div class="wrap nature">
+<div>
+<h2 class="sh">./water-the-plant.sh</h2>
+<p class="sub" style="margin-bottom:18px">I believe technology should help protect nature, not only use it. Give this little plant some water and see what it grows into.</p>
+<button class="wbtn" id="water" type="button">water the plant</button>
+<p class="leafrow">● the page turned green because you watered the plant</p>
+<p class="s mono" id="wmsg" style="font-size:14px;margin-top:14px" aria-live="polite">// one small action at a time</p>
+</div>
+<div class="potbox" id="potbox" aria-hidden="true">
+<svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="potg" x1="0" x2="1"><stop offset="0" stop-color="#c8643b"/><stop offset=".55" stop-color="#e07a4a"/><stop offset="1" stop-color="#a94f2c"/></linearGradient>
+<linearGradient id="leafg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be28f"/><stop offset="1" stop-color="#2e9a4f"/></linearGradient>
+<linearGradient id="cang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c8"/><stop offset="1" stop-color="#5d7488"/></linearGradient>
+</defs>
+<ellipse cx="200" cy="352" rx="110" ry="12" fill="#3b4a3f" opacity=".15"/>
+<g class="sap">
+<path d="M200 268 C198 230 203 200 200 160" stroke="#3f8f4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M200 230 C170 222 152 200 150 182 C176 184 196 202 200 230Z" fill="url(#leafg)"/>
+<path d="M200 205 C232 196 250 172 252 152 C224 156 204 178 200 205Z" fill="url(#leafg)"/>
+<path d="M200 185 C178 176 168 158 168 144 C188 148 198 166 200 185Z" fill="url(#leafg)"/>
+<g class="bloom"><circle cx="200" cy="150" r="9" fill="#ffd166"/><g fill="#ff8fab"><circle cx="200" cy="135" r="9"/><circle cx="214" cy="146" r="9"/><circle cx="209" cy="162" r="9"/><circle cx="191" cy="162" r="9"/><circle cx="186" cy="146" r="9"/></g><circle cx="200" cy="150" r="7" fill="#ffd166"/></g>
+</g>
+<path d="M128 262 H272 L256 346 Q255 352 248 352 H152 Q145 352 144 346 Z" fill="url(#potg)"/>
+<rect x="120" y="252" width="160" height="22" rx="5" fill="#d36d42"/>
+<ellipse cx="200" cy="263" rx="72" ry="6" fill="#4a2d1f"/>
+<g class="can">
+<path d="M290 92 h70 a10 10 0 0 1 10 10 v46 a10 10 0 0 1 -10 10 h-70 a10 10 0 0 1 -10 -10 v-46 a10 10 0 0 1 10 -10z" fill="url(#cang)"/>
+<path d="M360 104 q30 6 26 34" stroke="#5d7488" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M284 120 L232 98 L228 106 L282 136Z" fill="#7d93a8"/>
+<ellipse cx="229" cy="102" rx="5" ry="8" fill="#5d7488"/>
+</g>
+<g fill="#79c0ff">
+<path class="drop" d="M212 150 q4 7 0 11 q-4 -4 0 -11z" style="animation-delay:0s"/>
+<path class="drop" d="M200 146 q4 7 0 11 q-4 -4 0 -11z" style="animation-delay:.25s"/>
+<path class="drop" d="M188 152 q4 7 0 11 q-4 -4 0 -11z" style="animation-delay:.45s"/>
+<path class="drop" d="M206 140 q4 7 0 11 q-4 -4 0 -11z" style="animation-delay:.6s"/>
+</g>
+</svg>
+</div>
+</div></section>
+
 <section class="band alt" id="about"><div class="wrap">
 <h2 class="sh">cat about.md</h2>
 <div class="about">
 <div>
 <p>For ten years I led three businesses in West Bengal: a licensed retail shop, a pharmaceutical distributor and a pharmacy. I took a paper-based operation, built the business case and roadmap for changing it, and delivered computerised billing, inventory and point of sale across 12 product categories, with Power BI reporting that unified data from three systems.</p>
 <p>When COVID-19 hit, I launched an e-retail delivery channel and kept every member of staff. Then I came to the UK for my MSc, and I now build software for the businesses I know best: BottleKhata for liquor shops and DiagnoSYS for diagnostic centres.</p>
-<p class="s">Open to Data and AI, Data Analyst, BI and Junior Software Engineer roles in the UK and anywhere in the world. Ready to relocate and available immediately.</p>
+<p class="s">Open to Data and AI, Data Analyst, BI and Junior Software Engineer roles in the UK.</p>
 </div>
 <div class="code" aria-label="Timeline">
 <div><span class="s">// timeline</span></div>
@@ -253,7 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band alt contact" id="contact"><div class="wrap">
 <h2 class="sh">./contact.sh --hire</h2>
-<p class="sub">Available to start immediately for roles in the UK or anywhere in the world, with relocation, and for freelance data, AI and software projects.</p>
+<p class="sub">Available to start immediately for roles in the UK, and for freelance data, AI and software projects.</p>
 <div class="term" style="max-width:760px">
 <div class="tbar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span>contact.sh</span></div>
 <div class="tbody">
@@ -269,6 +361,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 </div>
 </div></section>
+
+
+<div class="forest" id="forest" role="dialog" aria-modal="true" aria-label="A forest grown from your watering" aria-hidden="true">
+<svg id="fsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4e8"/><stop offset=".6" stop-color="#cdebf3"/><stop offset="1" stop-color="#f3f0d6"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+<linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc9a4"/><stop offset="1" stop-color="#86b991"/></linearGradient>
+<linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9f6a"/><stop offset="1" stop-color="#4b8a58"/></linearGradient>
+<linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8048"/><stop offset="1" stop-color="#2b6234"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fd0e8"/><stop offset=".5" stop-color="#bfe7f3"/><stop offset="1" stop-color="#8fd0e8"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g class="rays" opacity=".35" fill="#fff6cc"><g id="rayset"></g></g>
+<circle cx="1250" cy="190" r="190" fill="url(#sun)"/>
+<circle cx="1250" cy="190" r="62" fill="#fff4c2"/>
+<g id="clouds"></g>
+<path d="M0 560 C200 470 360 520 520 480 C700 430 860 520 1040 470 C1220 420 1400 500 1600 450 V900 H0Z" fill="url(#h1)"/>
+<g id="far"></g>
+<path d="M0 640 C220 580 420 650 640 600 C860 550 1060 640 1280 590 C1420 560 1520 600 1600 590 V900 H0Z" fill="url(#h2)"/>
+<g id="mid"></g>
+<path d="M-20 760 C300 720 520 790 820 760 C1100 732 1300 790 1620 750 V900 H-20Z" fill="url(#h3)"/>
+<path d="M560 900 C640 840 700 800 820 772 C900 790 960 840 1060 900Z" fill="url(#river)" opacity=".9"/>
+<g id="near"></g>
+<g id="flowers"></g>
+<g id="birds"></g>
+<g id="leaves"></g>
+</svg>
+<button class="fclose" id="fclose" type="button" aria-label="Close the forest">×</button>
+<div class="note">
+<h3>You just grew a forest.</h3>
+<p>Thank you for watering. A tree takes years to grow and only minutes to cut down. Small actions, repeated, are how forests come back.</p>
+<p>I want the technology I build to help protect nature, not only use it.</p>
+<div class="sig">with care, Avinash</div>
+<button type="button" id="fback">back to portfolio</button>
+</div>
+</div>
 
 <footer><div class="wrap"><span>© 2026 Avinash Saha</span><span class="g">exit 0</span></div></footer>
 
@@ -309,6 +438,40 @@ const next=()=>{if(i>=items.length)return;const el=items[i++];if(el.hasAttribute
 setTimeout(next,400);
 for(const s of document.querySelectorAll('[data-n]')){const n=+s.dataset.n,d=+(s.dataset.d||0),p=s.dataset.p||'',x=s.dataset.s||'';const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1600),e=1-(1-k)**3;s.textContent=p+(n*e).toFixed(d)+x;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 }
+}
+
+{
+const NS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const rays=document.getElementById('rayset');
+for(let i=0;i<16;i++){const a=i*22.5;rays.appendChild(el('path',{d:'M1250 190 L1240 -500 L1260 -500Z',transform:`rotate(${a} 1250 190)`}))}
+const clouds=document.getElementById('clouds');
+[[200,140,1],[700,90,.8],[1100,320,.7],[1450,120,.9]].forEach(([x,y,s],i)=>{const g=el('g',{class:'cloud',style:`animation-delay:${-i*17}s`});const c=el('g',{transform:`translate(${x} ${y}) scale(${s})`,fill:'#fff',opacity:'.9'});[[0,0,40],[45,-15,52],[95,0,40],[48,12,46]].forEach(([cx,cy,r])=>c.appendChild(el('circle',{cx,cy,r})));g.appendChild(c);clouds.appendChild(g)});
+const pine=(x,y,h,col,dark)=>{const g=el('g',{class:'tree'});const w=h*.42;g.appendChild(el('rect',{x:x-h*.035,y:y-h*.18,width:h*.07,height:h*.2,fill:'#6b4a33'}));for(let k=0;k<3;k++){const ty=y-h*.12-k*h*.26,tw=w*(1-k*.22);g.appendChild(el('path',{d:`M${x-tw/2} ${ty} L${x} ${ty-h*.42} L${x+tw/2} ${ty}Z`,fill:col}));g.appendChild(el('path',{d:`M${x} ${ty-h*.42} L${x+tw/2} ${ty} L${x} ${ty}Z`,fill:dark,opacity:.55}))}return g};
+const oak=(x,y,h,col,dark,light)=>{const g=el('g',{class:'tree'});g.appendChild(el('path',{d:`M${x-h*.05} ${y} L${x-h*.03} ${y-h*.45} L${x+h*.03} ${y-h*.45} L${x+h*.05} ${y}Z`,fill:'#6b4a33'}));const r=h*.26;[[0,-.62,1],[-.55,-.48,.78],[.55,-.5,.8],[-.25,-.85,.75],[.3,-.86,.72]].forEach(([dx,dy,s])=>g.appendChild(el('circle',{cx:x+dx*r,cy:y+dy*h,r:r*s,fill:col})));[[.45,-.5,.55],[.3,-.8,.45]].forEach(([dx,dy,s])=>g.appendChild(el('circle',{cx:x+dx*r,cy:y+dy*h,r:r*s,fill:dark,opacity:.5})));g.appendChild(el('circle',{cx:x-.35*r,cy:y-.8*h,r:r*.35,fill:light,opacity:.55}));return g};
+const layer=(id,n,y0,yj,h0,hj,cols,delay0)=>{const L=document.getElementById(id);const items=[];for(let i=0;i<n;i++){const x=(i+rnd()*.8)*(1700/n)-50,y=y0+rnd()*yj,h=h0+rnd()*hj;items.push([x,y,h])}items.sort((a,b)=>a[1]-b[1]).forEach(([x,y,h],i)=>{const t=rnd()<.5?pine(x,y,h,cols[0],cols[1]):oak(x,y,h,cols[2],cols[1],cols[3]);t.style.animationDelay=(delay0+rnd()*1.2).toFixed(2)+'s';L.appendChild(t)})};
+layer('far',26,520,60,90,60,['#6aa676','#4f8a5b','#76b07f','#a8d6ae'],.2);
+layer('mid',18,620,70,170,90,['#3f8a4c','#2a6535','#4a9a55','#8fd08f'],.6);
+layer('near',9,790,90,320,160,['#2f7a3d','#1d5428','#3b8c47','#7fc683'],1.0);
+const fl=document.getElementById('flowers');const fc=['#ff8fab','#ffd166','#ffffff','#c3a6ff'];
+for(let i=0;i<46;i++){const x=rnd()*1600,y=800+rnd()*95;const g=el('g',{class:'flower',style:`animation-delay:${(2+rnd()*1.5).toFixed(2)}s`});g.appendChild(el('path',{d:`M${x} ${y} l0 -16`,stroke:'#3d8a44','stroke-width':2}));g.appendChild(el('circle',{cx:x,cy:y-18,r:5,fill:fc[i%4]}));g.appendChild(el('circle',{cx:x,cy:y-18,r:2,fill:'#e8a33d'}));fl.appendChild(g)}
+const bd=document.getElementById('birds');
+for(let i=0;i<7;i++){const y=120+rnd()*260,s=.6+rnd()*.7;const g=el('g',{class:'bird',style:`animation-duration:${(14+rnd()*10).toFixed(1)}s;animation-delay:${(rnd()*-14).toFixed(1)}s`});const p=el('path',{d:'M0 0 Q12 -14 24 0 Q36 -14 48 0',fill:'none',stroke:'#2a3a35','stroke-width':3.2,'stroke-linecap':'round',transform:`translate(0 ${y}) scale(${s})`});const an=el('animate',{attributeName:'d',dur:(.5+rnd()*.3).toFixed(2)+'s',repeatCount:'indefinite',values:'M0 0 Q12 -14 24 0 Q36 -14 48 0;M0 0 Q12 8 24 0 Q36 8 48 0;M0 0 Q12 -14 24 0 Q36 -14 48 0'});p.appendChild(an);g.appendChild(p);bd.appendChild(g)}
+const lv=document.getElementById('leaves');
+for(let i=0;i<12;i++){const x=200+rnd()*1400,y=300+rnd()*200;const g=el('g',{class:'leaf',style:`animation-duration:${(7+rnd()*6).toFixed(1)}s;animation-delay:${(rnd()*8).toFixed(1)}s`});g.appendChild(el('ellipse',{cx:x,cy:y,rx:7,ry:3.5,fill:i%2?'#8fcf6f':'#c9d96a'}));lv.appendChild(g)}
+
+const box=document.getElementById('potbox'),btn=document.getElementById('water'),msg=document.getElementById('wmsg'),f=document.getElementById('forest');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=null,busy=false;
+const open=()=>{const r=box.getBoundingClientRect();f.style.setProperty('--cx',((r.left+r.width/2)/innerWidth*100)+'%');f.style.setProperty('--cy',((r.top+r.height*.6)/innerHeight*100)+'%');f.setAttribute('aria-hidden','false');f.classList.add('open');document.body.style.overflow='hidden';
+setTimeout(()=>f.classList.add('grow'),reduce?0:700);setTimeout(()=>f.classList.add('birds'),reduce?0:2200);setTimeout(()=>{f.classList.add('note-on');document.getElementById('fback').focus()},reduce?0:3600)};
+const close=()=>{f.classList.remove('open','grow','birds','note-on');f.setAttribute('aria-hidden','true');document.body.style.overflow='';busy=false;msg.textContent='// thank you. this page is greener now. water it again any time';document.documentElement.classList.add('greened');if(last)last.focus()};
+btn.addEventListener('click',()=>{if(busy)return;busy=true;last=btn;msg.textContent='$ watering...';
+if(reduce){box.classList.add('grown');open();return}
+box.classList.add('pour');setTimeout(()=>{box.classList.remove('pour');box.classList.add('grown');msg.textContent='$ it is growing...'},1800);setTimeout(open,3400)});
+document.getElementById('fback').addEventListener('click',close);document.getElementById('fclose').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('open'))close()});
 }
 </script>
 </body>
